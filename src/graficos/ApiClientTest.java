@@ -19,7 +19,8 @@ public class ApiClientTest {
     // ─── Teste 1: parser local (sem rede) ───────────────────────────────────
 
     public void testParseNameComJsonValido() {
-        String fakeJson = "{\"name\":\"pikachu\",\"id\":25}";
+        // Simula o formato real da PokeAPI: o "name" do Pokemon vem após outros campos
+        String fakeJson = "{\"id\":25,\"name\":\"pikachu\"}";
         String result = client.parseName(fakeJson);
         assert "pikachu".equals(result)
                 : "FALHOU testParseNameComJsonValido: esperado 'pikachu', obtido '" + result + "'";
