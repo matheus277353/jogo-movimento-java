@@ -54,13 +54,25 @@ public class ApiClient {
     }
 
     /**
-     * Extrai o valor do campo "name" de um JSON simples da PokeAPI.
-     * Exemplo: {"name":"pikachu", ...}  →  "pikachu"
+     * Extrai o valor do campo "name" de nível raiz do JSON da PokeAPI.
+     *
+     * A PokeAPI retorna muitos campos "name" aninhados (habilidades, formas, etc.)
+     * que aparecem como {"name":"static"...} dentro de objetos.
+     * O "name" do próprio Pokémon é um campo raiz e aparece como ,"name":"pikachu"
+     * (precedido por vírgula, não por chave). Essa busca garante o campo correto.
+     *
+     * Exemplo de teste local: {"id":25,"name":"pikachu"} → "pikachu"
      */
     String parseName(String json) {
-        String key = "\"name\":\"";
+        // Busca ,"name":" (com vírgula) para pegar o campo raiz, não os aninhados
+        String key = ",\"name\":\"";
         int start = json.indexOf(key);
-        if (start == -1) return "desconhecido";
+        if (start == -1) {
+            // Fallback: tenta sem a vírgula (JSON simples de teste)
+            key = "\"name\":\"";
+            start = json.indexOf(key);
+            if (start == -1) return "desconhecido";
+        }
         start += key.length();
         int end = json.indexOf("\"", start);
         if (end == -1) return "desconhecido";

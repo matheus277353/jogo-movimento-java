@@ -75,9 +75,11 @@ graficos/
     └── ... (outros sprites)
 ```
 
-## 🔗 Repositório
+## 🔗 Links
 
-> Link do repositório GitHub: *(adicione aqui após o push)*
+> **Repositório GitHub:** https://github.com/matheus277353/jogo-movimento-java
+>
+> **Deploy (JAR executável):** https://github.com/matheus277353/jogo-movimento-java/releases/download/v1.0-intermediaria/graficos.jar
 
 ---
 *Etapa Intermediária — Integração com API Pública + Testes + Branch `entrega-intermediaria`*
